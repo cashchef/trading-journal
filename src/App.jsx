@@ -209,9 +209,9 @@ export default function TradingJournal() {
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, color: COLORS.accent, marginBottom: 4 }}>
             <BookMarked size={16} />
-            <span className="num" style={{ fontSize: 11, letterSpacing: 2, textTransform: "uppercase" }}>Ledger</span>
+            <span className="num" style={{ fontSize: 13, letterSpacing: 2, textTransform: "uppercase" }}>Ledger</span>
           </div>
-          <h1 style={{ fontSize: 30, fontWeight: 700, margin: 0, letterSpacing: -0.5 }}>My Journal</h1>
+          <h1 style={{ fontSize: 34, fontWeight: 700, margin: 0, letterSpacing: -0.5 }}>My Journal</h1>
         </div>
         <button
           onClick={() => openDay(todayKey)}
@@ -240,7 +240,7 @@ export default function TradingJournal() {
               border: `1px solid ${tab === key ? COLORS.accent : COLORS.border}`,
               background: tab === key ? COLORS.accentDim : "transparent",
               color: tab === key ? COLORS.accent : COLORS.textMuted,
-              fontSize: 14, fontWeight: 600, cursor: "pointer",
+              fontSize: 16, fontWeight: 600, cursor: "pointer",
             }}
           >
             {label}
@@ -249,13 +249,13 @@ export default function TradingJournal() {
       </div>
 
       {loading && (
-        <div style={{ color: COLORS.textMuted, fontSize: 14, padding: "40px 0", textAlign: "center" }}>
+        <div style={{ color: COLORS.textMuted, fontSize: 16, padding: "40px 0", textAlign: "center" }}>
           Loading journal…
         </div>
       )}
 
       {!loading && saveError && (
-        <div style={{ background: COLORS.lossBg, color: COLORS.loss, padding: "8px 12px", borderRadius: 8, fontSize: 13, marginBottom: 12 }}>
+        <div style={{ background: COLORS.lossBg, color: COLORS.loss, padding: "8px 12px", borderRadius: 8, fontSize: 15, marginBottom: 12 }}>
           {saveError}
         </div>
       )}
@@ -263,7 +263,7 @@ export default function TradingJournal() {
       {!loading && trades.length === 0 && (
         <div style={{
           border: `1px dashed ${COLORS.border}`, borderRadius: 14, padding: "28px 16px",
-          textAlign: "center", color: COLORS.textMuted, fontSize: 14, marginBottom: 18,
+          textAlign: "center", color: COLORS.textMuted, fontSize: 16, marginBottom: 18,
         }}>
           No trades logged yet. Tap a day below — or the + button — to add your first entry.
         </div>
@@ -280,10 +280,10 @@ export default function TradingJournal() {
               <ChevronLeft size={20} />
             </button>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontSize: 18, fontWeight: 700 }}>
+              <div style={{ fontSize: 20, fontWeight: 700 }}>
                 {MONTH_NAMES[viewMonth.getMonth()]}, {viewMonth.getFullYear()}
               </div>
-              <div className="num" style={{ fontSize: 12, color: pnlColor(monthTotal.pnl) }}>
+              <div className="num" style={{ fontSize: 14, color: pnlColor(monthTotal.pnl) }}>
                 {monthTotal.count > 0 ? `${fmtMoney(monthTotal.pnl)} · ${monthTotal.count} trades` : "No trades this month"}
               </div>
             </div>
@@ -297,9 +297,9 @@ export default function TradingJournal() {
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr) 0.9fr", gap: 4, marginBottom: 4 }}>
             {WEEKDAY_LABELS.map((w) => (
-              <div key={w} className="num" style={{ fontSize: 10, color: COLORS.textFaint, textAlign: "center", padding: "2px 0" }}>{w}</div>
+              <div key={w} className="num" style={{ fontSize: 12, color: COLORS.textFaint, textAlign: "center", padding: "2px 0" }}>{w}</div>
             ))}
-            <div className="num" style={{ fontSize: 10, color: COLORS.accent, textAlign: "center", padding: "2px 0" }}>WK</div>
+            <div className="num" style={{ fontSize: 12, color: COLORS.accent, textAlign: "center", padding: "2px 0" }}>WK</div>
           </div>
 
           {weeks.map((week, wi) => {
@@ -307,7 +307,7 @@ export default function TradingJournal() {
             return (
               <div key={wi} style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr) 0.9fr", gap: 4, marginBottom: 4 }}>
                 {week.map((d, di) => {
-                  if (!d) return <div key={di} style={{ background: COLORS.surface, borderRadius: 8, minHeight: 58, opacity: 0.35 }} />;
+                  if (!d) return <div key={di} style={{ background: COLORS.surface, borderRadius: 8, minHeight: 66, opacity: 0.35 }} />;
                   const key = toKey(d);
                   const agg = dayAgg(key);
                   const isToday = key === todayKey;
@@ -319,18 +319,18 @@ export default function TradingJournal() {
                       style={{
                         background: agg ? pnlBg(agg.pnl) : COLORS.surface,
                         border: `1px solid ${isToday ? COLORS.accent : agg ? pnlColor(agg.pnl) + "33" : COLORS.border}`,
-                        borderRadius: 8, minHeight: 58, padding: "6px 4px",
+                        borderRadius: 8, minHeight: 66, padding: "6px 4px",
                         display: "flex", flexDirection: "column", alignItems: "flex-start",
                         cursor: "pointer", textAlign: "left",
                       }}
                     >
-                      <span className="num" style={{ fontSize: 11, color: isToday ? COLORS.accent : COLORS.textMuted }}>{d.getDate()}</span>
+                      <span className="num" style={{ fontSize: 13, color: isToday ? COLORS.accent : COLORS.textMuted }}>{d.getDate()}</span>
                       {agg && (
                         <>
-                          <span className="num" style={{ fontSize: 11, fontWeight: 600, color: pnlColor(agg.pnl), marginTop: "auto" }}>
+                          <span className="num" style={{ fontSize: 13, fontWeight: 600, color: pnlColor(agg.pnl), marginTop: "auto" }}>
                             {fmtMoney(agg.pnl)}
                           </span>
-                          <span style={{ fontSize: 9, color: COLORS.textFaint }}>{agg.count} trade{agg.count > 1 ? "s" : ""}</span>
+                          <span style={{ fontSize: 11, color: COLORS.textFaint }}>{agg.count} trade{agg.count > 1 ? "s" : ""}</span>
                         </>
                       )}
                     </button>
@@ -339,16 +339,16 @@ export default function TradingJournal() {
                 <div style={{
                   background: wAgg.count ? COLORS.accentDim : COLORS.surface,
                   border: `1px solid ${wAgg.count ? COLORS.accent + "55" : COLORS.border}`,
-                  borderRadius: 8, minHeight: 58, padding: "6px 5px",
+                  borderRadius: 8, minHeight: 66, padding: "6px 5px",
                   display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start",
                 }}>
                   {wAgg.count > 0 ? (
                     <>
-                      <span className="num" style={{ fontSize: 11, fontWeight: 700, color: pnlColor(wAgg.pnl) }}>{fmtMoney(wAgg.pnl)}</span>
-                      <span style={{ fontSize: 9, color: COLORS.textFaint }}>{wAgg.count} trades</span>
+                      <span className="num" style={{ fontSize: 13, fontWeight: 700, color: pnlColor(wAgg.pnl) }}>{fmtMoney(wAgg.pnl)}</span>
+                      <span style={{ fontSize: 11, color: COLORS.textFaint }}>{wAgg.count} trades</span>
                     </>
                   ) : (
-                    <span style={{ fontSize: 9, color: COLORS.textFaint }}>—</span>
+                    <span style={{ fontSize: 11, color: COLORS.textFaint }}>—</span>
                   )}
                 </div>
               </div>
@@ -361,7 +361,7 @@ export default function TradingJournal() {
       {!loading && tab === "monthly" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {monthlyRollup.length === 0 && (
-            <div style={{ color: COLORS.textFaint, fontSize: 13 }}>Nothing to roll up yet.</div>
+            <div style={{ color: COLORS.textFaint, fontSize: 15 }}>Nothing to roll up yet.</div>
           )}
           {monthlyRollup.map(([mk, agg]) => {
             const [y, m] = mk.split("-").map(Number);
@@ -375,10 +375,10 @@ export default function TradingJournal() {
                   padding: "12px 14px", cursor: "pointer", textAlign: "left",
                 }}
               >
-                <span style={{ fontSize: 14, fontWeight: 600 }}>{MONTH_NAMES[m - 1]} {y}</span>
+                <span style={{ fontSize: 16, fontWeight: 600 }}>{MONTH_NAMES[m - 1]} {y}</span>
                 <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <span style={{ fontSize: 11, color: COLORS.textFaint }}>{agg.count} trades</span>
-                  <span className="num" style={{ fontSize: 14, fontWeight: 700, color: pnlColor(agg.pnl) }}>{fmtMoney(agg.pnl)}</span>
+                  <span style={{ fontSize: 13, color: COLORS.textFaint }}>{agg.count} trades</span>
+                  <span className="num" style={{ fontSize: 16, fontWeight: 700, color: pnlColor(agg.pnl) }}>{fmtMoney(agg.pnl)}</span>
                 </span>
               </button>
             );
@@ -390,7 +390,7 @@ export default function TradingJournal() {
       {!loading && tab === "daily" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {dailyList.length === 0 && (
-            <div style={{ color: COLORS.textFaint, fontSize: 13 }}>No trades logged yet.</div>
+            <div style={{ color: COLORS.textFaint, fontSize: 15 }}>No trades logged yet.</div>
           )}
           {dailyList.map((t) => (
             <div key={t.id} style={{
@@ -398,12 +398,12 @@ export default function TradingJournal() {
               padding: "10px 14px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10,
             }}>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: 13, fontWeight: 600 }}>{t.symbol}</div>
-                <div className="num" style={{ fontSize: 11, color: COLORS.textFaint }}>{t.date}</div>
-                {t.notes && <div style={{ fontSize: 11, color: COLORS.textMuted, marginTop: 2 }}>{t.notes}</div>}
+                <div style={{ fontSize: 15, fontWeight: 600 }}>{t.symbol}</div>
+                <div className="num" style={{ fontSize: 13, color: COLORS.textFaint }}>{t.date}</div>
+                {t.notes && <div style={{ fontSize: 13, color: COLORS.textMuted, marginTop: 2 }}>{t.notes}</div>}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
-                <span className="num" style={{ fontSize: 14, fontWeight: 700, color: pnlColor(t.pnl) }}>{fmtMoney(t.pnl)}</span>
+                <span className="num" style={{ fontSize: 16, fontWeight: 700, color: pnlColor(t.pnl) }}>{fmtMoney(t.pnl)}</span>
                 <button onClick={() => deleteTrade(t.id)} style={{ background: "none", border: "none", color: COLORS.textFaint, cursor: "pointer", padding: 4 }} aria-label="Delete trade">
                   <Trash2 size={15} />
                 </button>
@@ -433,8 +433,8 @@ export default function TradingJournal() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
               <div>
-                <div className="num" style={{ fontSize: 11, color: COLORS.textFaint, letterSpacing: 1 }}>ENTRY</div>
-                <div style={{ fontSize: 17, fontWeight: 700 }}>
+                <div className="num" style={{ fontSize: 13, color: COLORS.textFaint, letterSpacing: 1 }}>ENTRY</div>
+                <div style={{ fontSize: 19, fontWeight: 700 }}>
                   {keyToDate(selectedDate).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
                 </div>
               </div>
@@ -445,7 +445,7 @@ export default function TradingJournal() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 14 }}>
               {(tradesByDate[selectedDate] || []).length === 0 && !addOpen && (
-                <div style={{ fontSize: 13, color: COLORS.textFaint }}>No trades logged for this day.</div>
+                <div style={{ fontSize: 15, color: COLORS.textFaint }}>No trades logged for this day.</div>
               )}
               {(tradesByDate[selectedDate] || []).map((t) => (
                 <div key={t.id} style={{
@@ -453,11 +453,11 @@ export default function TradingJournal() {
                   background: COLORS.surfaceAlt, border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: "9px 12px",
                 }}>
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 13, fontWeight: 600 }}>{t.symbol}</div>
-                    {t.notes && <div style={{ fontSize: 11, color: COLORS.textMuted, marginTop: 2 }}>{t.notes}</div>}
+                    <div style={{ fontSize: 15, fontWeight: 600 }}>{t.symbol}</div>
+                    {t.notes && <div style={{ fontSize: 13, color: COLORS.textMuted, marginTop: 2 }}>{t.notes}</div>}
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
-                    <span className="num" style={{ fontSize: 13, fontWeight: 700, color: pnlColor(t.pnl) }}>{fmtMoney(t.pnl)}</span>
+                    <span className="num" style={{ fontSize: 15, fontWeight: 700, color: pnlColor(t.pnl) }}>{fmtMoney(t.pnl)}</span>
                     <button onClick={() => deleteTrade(t.id)} style={{ background: "none", border: "none", color: COLORS.textFaint, cursor: "pointer", padding: 3 }} aria-label="Delete trade">
                       <Trash2 size={14} />
                     </button>
@@ -472,7 +472,7 @@ export default function TradingJournal() {
                 style={{
                   width: "100%", padding: "11px 0", borderRadius: 10,
                   background: COLORS.accentDim, border: `1px solid ${COLORS.accent}55`,
-                  color: COLORS.accent, fontWeight: 600, fontSize: 14, cursor: "pointer",
+                  color: COLORS.accent, fontWeight: 600, fontSize: 16, cursor: "pointer",
                   display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
                 }}
               >
@@ -481,16 +481,16 @@ export default function TradingJournal() {
             ) : (
               <form onSubmit={submitTrade} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <div>
-                  <label style={{ fontSize: 11, color: COLORS.textFaint, display: "block", marginBottom: 4 }}>Symbol / instrument</label>
+                  <label style={{ fontSize: 13, color: COLORS.textFaint, display: "block", marginBottom: 4 }}>Symbol / instrument</label>
                   <input
                     value={formSymbol}
                     onChange={(e) => setFormSymbol(e.target.value)}
                     placeholder="e.g. EURUSD"
-                    style={{ width: "100%", boxSizing: "border-box", background: COLORS.bg, border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: "9px 11px", color: COLORS.text, fontSize: 14 }}
+                    style={{ width: "100%", boxSizing: "border-box", background: COLORS.bg, border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: "9px 11px", color: COLORS.text, fontSize: 16 }}
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: 11, color: COLORS.textFaint, display: "block", marginBottom: 4 }}>P&L ($, use − for a loss)</label>
+                  <label style={{ fontSize: 13, color: COLORS.textFaint, display: "block", marginBottom: 4 }}>P&L ($, use − for a loss)</label>
                   <input
                     value={formPnl}
                     onChange={(e) => setFormPnl(e.target.value)}
@@ -498,24 +498,24 @@ export default function TradingJournal() {
                     inputMode="decimal"
                     required
                     className="num"
-                    style={{ width: "100%", boxSizing: "border-box", background: COLORS.bg, border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: "9px 11px", color: COLORS.text, fontSize: 14 }}
+                    style={{ width: "100%", boxSizing: "border-box", background: COLORS.bg, border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: "9px 11px", color: COLORS.text, fontSize: 16 }}
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: 11, color: COLORS.textFaint, display: "block", marginBottom: 4 }}>Notes (optional)</label>
+                  <label style={{ fontSize: 13, color: COLORS.textFaint, display: "block", marginBottom: 4 }}>Notes (optional)</label>
                   <textarea
                     value={formNotes}
                     onChange={(e) => setFormNotes(e.target.value)}
                     placeholder="Setup, reasoning, lessons…"
                     rows={2}
-                    style={{ width: "100%", boxSizing: "border-box", background: COLORS.bg, border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: "9px 11px", color: COLORS.text, fontSize: 14, resize: "vertical", fontFamily: "inherit" }}
+                    style={{ width: "100%", boxSizing: "border-box", background: COLORS.bg, border: `1px solid ${COLORS.border}`, borderRadius: 8, padding: "9px 11px", color: COLORS.text, fontSize: 16, resize: "vertical", fontFamily: "inherit" }}
                   />
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
-                  <button type="button" onClick={() => setAddOpen(false)} style={{ flex: 1, padding: "10px 0", borderRadius: 8, background: "none", border: `1px solid ${COLORS.border}`, color: COLORS.textMuted, cursor: "pointer", fontSize: 14 }}>
+                  <button type="button" onClick={() => setAddOpen(false)} style={{ flex: 1, padding: "10px 0", borderRadius: 8, background: "none", border: `1px solid ${COLORS.border}`, color: COLORS.textMuted, cursor: "pointer", fontSize: 16 }}>
                     Cancel
                   </button>
-                  <button type="submit" style={{ flex: 2, padding: "10px 0", borderRadius: 8, background: COLORS.accent, border: "none", color: COLORS.bg, fontWeight: 700, cursor: "pointer", fontSize: 14 }}>
+                  <button type="submit" style={{ flex: 2, padding: "10px 0", borderRadius: 8, background: COLORS.accent, border: "none", color: COLORS.bg, fontWeight: 700, cursor: "pointer", fontSize: 16 }}>
                     Save trade
                   </button>
                 </div>
